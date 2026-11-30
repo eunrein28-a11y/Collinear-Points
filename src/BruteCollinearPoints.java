@@ -85,22 +85,29 @@ public class BruteCollinearPoints {
      * Returns the line segments, each one exactly once.
      */
     public LineSegment[] segments() {
-        ArrayList<LineSegment> segments = new ArrayList<>();
+        ArrayList<LineSegment> segment = new ArrayList<>();
         for(int i = 0; i < points.length; i++){
             for(int j = i + 1; j < points.length; j++){
                 for(int k = j + 1; k < points.length; k++){
                     for(int l = k + 1; l < points.length; l++){
                         if(points[i].slopeTo(points[j]) == points[i].slopeTo(points[k]) && points[i].slopeTo(points[j]) == points[i].slopeTo(points[l])){
-                            segments.add(new LineSegment(points[i], points[l]));
+                            segment.add(new LineSegment(points[i], points[l]));
                         }
                     }
                 }
             }
         }
-        LineSegment[] result = new LineSegment[segments.size()];
-        for(int i = 0; i < segments.size(); i++){
+        checkDuplicates(segment);
+        return  null;
+    }
 
+    private void checkDuplicates(ArrayList<LineSegment> segments){
+        for(int i = 0; i < segments.size(); i++){
+            for(int  j = i + 1; j < segments.size(); j++){
+                if(segments.get(i).equals(segments.get(j))){
+                    segments.remove(j);
+                }
+            }
         }
-        return segments();
     }
 }
