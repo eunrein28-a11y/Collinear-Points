@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+
 /******************************************************************************
  *  FastCollinearPoints.java                          *** STUDENT FILE ***
  *
@@ -44,6 +47,7 @@
 public class FastCollinearPoints {
 
     // TODO: add your instance variables here
+    private Point[] points;
 
     /**
      * Finds all maximal line segments containing 4 or more points.
@@ -53,22 +57,54 @@ public class FastCollinearPoints {
      *         or contains a repeated point
      */
     public FastCollinearPoints(Point[] points) {
-        // TODO
+        if(points == null){
+            throw new IllegalArgumentException("points cannot be null!!!");
+        }
+        for(int i = 0 ; i < points.length; i++){
+            if (points[i] == null) {
+                throw new IllegalArgumentException("A Point in points cannot be null!");
+            }
+            for(int j = i + 1; j < points.length; j++) {
+                if(points[j] == null){
+                    throw new IllegalArgumentException("A Point in points cannot be null!");
+                }
+                if(points[i].slopeTo(points[j]) == Double.NEGATIVE_INFINITY){
+                    throw new IllegalArgumentException("No two Points may be equal!!!");
+                }
+            }
+        }
+        this.points = points.clone();
+        if(points.length > 0) {
+            Arrays.sort(this.points, points[0].slopeOrder());
+        }
     }
 
     /**
      * Returns the number of line segments.
      */
     public int numberOfSegments() {
-        // TODO: replace this line with your code
-        return 0;
+        int c = 0;
+        for(int i = 0; i < points.length; i++) {
+            Arrays.sort(points, points[i].slopeOrder());
+            for (int j = 0; j + 3 < points.length; j++) {
+                if (points[j].slopeTo(points[j + 1]) == points[j].slopeTo(points[j + 2]) && points[j].slopeTo(points[j + 1]) == points[j].slopeTo(points[j + 3])) {
+                    c++;
+                }
+            }
+        }
+        return c;
     }
 
     /**
      * Returns the line segments, each one exactly once.
      */
     public LineSegment[] segments() {
-        // TODO: replace this line with your code
-        return new LineSegment[0];
+        ArrayList<LineSegment> segments = new ArrayList<>();
+        for(int i = 0; i < points.length; i++) {
+            Arrays.sort(points, points[i].slopeOrder());
+            int j = 1;
+            while()
+        }
+        return segments.toArray(new LineSegment[0]);
     }
 }
