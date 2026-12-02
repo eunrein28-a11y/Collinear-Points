@@ -74,9 +74,7 @@ public class FastCollinearPoints {
             }
         }
         this.points = points.clone();
-        if(points.length > 0) {
-            Arrays.sort(this.points, points[0].slopeOrder());
-        }
+        Arrays.sort(this.points);
     }
 
     /**
@@ -85,11 +83,22 @@ public class FastCollinearPoints {
     public int numberOfSegments() {
         int c = 0;
         for(int i = 0; i < points.length; i++) {
-            Arrays.sort(points, points[i].slopeOrder());
-            for (int j = 0; j + 3 < points.length; j++) {
-                if (points[j].slopeTo(points[j + 1]) == points[j].slopeTo(points[j + 2]) && points[j].slopeTo(points[j + 1]) == points[j].slopeTo(points[j + 3])) {
+            Point[] sortedPoints = this.points.clone();
+            Arrays.sort(sortedPoints, points[i].slopeOrder());
+            //for(int r = 0; r < points.length; r++){
+            //    System.out.println(points[i].slopeTo(sortedPoints[r]));
+            //}
+            int j = 1;
+            while(j < points.length){
+                double m = points[i].slopeTo(sortedPoints[j]);
+                int  k = j + 1;
+                while(k < points.length && points[i].slopeTo(sortedPoints[k]) == m){
+                    k++;
+                }
+                if(k - j >= 3 && points[i].compareTo(sortedPoints[j]) < 0){
                     c++;
                 }
+                j = k;
             }
         }
         return c;
@@ -101,9 +110,23 @@ public class FastCollinearPoints {
     public LineSegment[] segments() {
         ArrayList<LineSegment> segments = new ArrayList<>();
         for(int i = 0; i < points.length; i++) {
-            Arrays.sort(points, points[i].slopeOrder());
+            Point[] sortedPoints = this.points.clone();
+            Arrays.sort(sortedPoints, points[i].slopeOrder());
+            //for(int r = 0; r < points.length; r++){
+            //    System.out.println(points[i].slopeTo(sortedPoints[r]));
+            //}
             int j = 1;
-            while()
+            while(j < points.length){
+                double m = points[i].slopeTo(sortedPoints[j]);
+                int  k = j + 1;
+                while(k < points.length && points[i].slopeTo(sortedPoints[k]) == m){
+                    k++;
+                }
+                if(k - j >= 3 && points[i].compareTo(sortedPoints[j]) < 0){
+                    segments.add(new LineSegment(points[i], sortedPoints[k - 1]));
+                }
+                j = k;
+            }
         }
         return segments.toArray(new LineSegment[0]);
     }
